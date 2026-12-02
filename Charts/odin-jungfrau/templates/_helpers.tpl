@@ -69,3 +69,13 @@ Create the name of the service account to use
 {{- end }}
 {{- join $ctx.separator $out -}}
 {{- end -}}
+
+{{/*
+Container resources for an Odin component, from .Values.<component>.resources.
+The defaults live in values.yaml, so Helm merges user overrides over them field
+by field. Usage:
+  include "odin-helm-charts.resources" (dict "component" "odinData" "Values" $.Values)
+*/}}
+{{- define "odin-helm-charts.resources" -}}
+{{- dig .component "resources" dict .Values.AsMap | toYaml -}}
+{{- end -}}

@@ -40,12 +40,7 @@ spec:
           ports:
             - containerPort: 8888
           resources:
-            limits:
-              memory: "256Mi"
-              cpu: "500m"
-            requests:
-              memory: "256Mi"
-              cpu: "500m"
+            {{- include "odin-helm-charts.resources" (dict "component" "odinServer" "Values" $.Values) | nindent 12 }}
           volumeMounts:
             - name: {{ $.Values.detectorName }}-odin-config-volume
               mountPath: /odin/deployment

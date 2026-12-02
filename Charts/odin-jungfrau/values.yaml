@@ -63,6 +63,66 @@ sensorSize: ""
 # @schema
 sharedMemorySize:
 
+# @schema
+# title: odin-data
+# description: Settings for the odin-data frame-processor pod(s)
+# type: object
+# @schema
+odinData:
+  # @schema
+  # title: odin-data Resources
+  # description: Kubernetes resource requests/limits for the odin-data frame-processor container. Overrides are merged over these defaults field by field; set a field to null to remove it. Memory must cover the 1Gi memory-backed /dev/shm as well as the process. The CPU limit allows some bursting above the request while capping total odin-data CPU (36 x 2500m = 90 CPUs) so the kernel keeps headroom for NIC receive processing
+  # type: object
+  # additionalProperties: true
+  # @schema
+  resources:
+    requests:
+      cpu: 2000m
+      memory: 6Gi
+    limits:
+      cpu: 2500m
+      memory: 6Gi
+
+# @schema
+# title: odin-server
+# description: Settings for the odin-server pod(s)
+# type: object
+# @schema
+odinServer:
+  # @schema
+  # title: odin-server Resources
+  # description: Kubernetes resource requests/limits for the odin-server container. Overrides are merged over these defaults field by field; set a field to null to remove it
+  # type: object
+  # additionalProperties: true
+  # @schema
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+# @schema
+# title: meta-writer
+# description: Settings for the meta-writer pod(s)
+# type: object
+# @schema
+metaWriter:
+  # @schema
+  # title: meta-writer Resources
+  # description: Kubernetes resource requests/limits for the meta-writer container. Overrides are merged over these defaults field by field; set a field to null to remove it
+  # type: object
+  # additionalProperties: true
+  # @schema
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
 dataVolume:
 
 ioc-instance:
